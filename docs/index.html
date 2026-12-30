@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f4">
+  <meta name="description" content="英语听说练习。跟读课堂用语、复习词汇、逐句练习演讲。">
+  <title>书院英语 · Academy English</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="inner.css">
+  <link rel="stylesheet" href="cards.css">
+  <script defer src="content.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="practice.js"></script>
+  <script defer src="cards.js"></script>
+  <script defer src="route.js"></script>
+</head>
+<body>
+  <div id="top"><header class="wrap">
+    <a href="#home" class="brand" aria-label="书院英语首页"><img src="mark.svg" width="47" height="44" alt=""><span>书院英语<small lang="en">Academy English</small></span></a>
+    <div class="controls">
+      <button id="speed" aria-haspopup="dialog"></button>
+      <a id="historyLink" aria-label="学习记录" href="#history"></a>
+    </div>
+  </header></div>
+  <main class="wrap" tabindex="-1" id="main"></main>
+  <div class="overlay" id="overlay" hidden>
+    <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+  </div>
+  <div role="status" id="message"></div>
+  <noscript>请打开浏览器的 JavaScript 功能后重新加载。</noscript>
+</body>
+</html>

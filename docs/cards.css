@@ -1,0 +1,31 @@
+.study{padding:0 0 24px;max-width:520px}
+.studyHead{margin-bottom:16px}
+.deckTop{margin:0 0 15px;gap:10px}
+.deckTop h1{font-size:25px;white-space:nowrap}
+.deckTop select{padding:9px 11px;width:50%;max-width:225px;font-size:15px;text-overflow:ellipsis}
+.cardMeter{gap:15px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.cardMeter .meter{flex:1}
+.flash{padding:14px 18px 20px;background:#fff;box-shadow:0 4px 10px #28393004}
+.promptCard{width:100%;display:flex;flex-direction:column;align-items:center;gap:9px}
+.picture{display:flex;align-items:center;justify-content:center;flex-direction:column;width:clamp(145px,28vh,245px);max-width:90%;aspect-ratio:1;background-repeat:no-repeat;background-size:400% 400%;border-radius:11px}
+.flashEn{font-family:Georgia,serif;font-size:clamp(22px,6vw,31px);line-height:1.25;text-wrap:balance}
+.reveal{font-size:16px;min-height:37px;color:var(--muted);display:flex;justify-content:center;align-items:center;gap:7px}
+[aria-expanded=true] .reveal{color:var(--green);font-size:19px;font-weight:550}
+.flash .sound{width:59px;height:59px;min-height:0;margin:12px auto 0;font-size:21px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+.answers button{min-height:53px;font-size:17px}
+.study .setup{margin-top:40px}
+.study .wide{margin:22px auto 10px}
+.picture.board{font:600 35px/1.3 Georgia,serif;color:#165848;background:#f1f7ed;border-radius:25px;gap:10px}
+.board .value{padding:12px;overflow-wrap:anywhere;font-size:clamp(22px,6vw,29px)}
+.board .calendar{border:2px solid #dddcd0;border-radius:14px;background:#fffefa;box-shadow:0 4px #d6dfca;width:69%;overflow:hidden}
+.calendar .binding{display:block;background:#cc6741;height:26px;border-bottom:3px solid #a34f36}
+.calendar b{display:block;font-size:55px;line-height:1.6}
+.board small{font:500 16px/1.4 sans-serif;color:var(--muted)}
+.board svg{width:45px;height:45px}
+.sizeCue{flex-direction:row;gap:13px}
+.sizeCue i{width:20%;aspect-ratio:1;border-radius:50%;background:#dde7dc}
+.sizeCue i:first-child{width:48%}
+.large i:first-child,.small i:last-child{background:#c46236}
+.board .value b{color:#97a79f;font-size:19px}.board .value .offset{font-size:35px;color:#a14a2c}
+@media(max-height:710px){.picture{width:155px}.deckTop{margin-bottom:5px}.flash{padding:9px 13px 10px}.flash .sound{margin-top:5px;width:50px;height:50px}.answers{margin-top:12px}.studyHead{margin-bottom:5px}}

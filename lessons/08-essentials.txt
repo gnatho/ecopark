@@ -1,0 +1,121 @@
+基础|时间、数字与常用词|Everyday essentials
+#星期与日期|Days of the week
+Monday|星期一|想想“忙”，一周忙碌的开始。
+Tuesday|星期二
+Wednesday|星期三
+Thursday|星期四
+Friday|星期五|可以联想“福来”，周末就要到了。
+Saturday|星期六
+Sunday|星期日|Sun 是太阳，也就是“日”。
+Today|今天
+Tomorrow|明天
+Yesterday|昨天
+
+#时间与顺序|Time & sequence
+Always|总是
+Usually|通常
+Often|经常
+Sometimes|有时
+Never|从不
+Currently|目前
+In the future|将来
+First|首先
+Second|其次
+Finally|最后
+
+#月份|Months
+January|一月
+February|二月
+March|三月
+April|四月
+May|五月
+June|六月
+July|七月
+August|八月
+September|九月
+October|十月
+November|十一月
+December|十二月
+
+#数字与单位|Numbers & units
+Hundred|百（100）
+Thousand|千（1,000）
+Ten thousand|万（10,000）|一万相当于十个一千。
+One hundred thousand|十万（100,000）
+Million|百万（1,000,000）
+Billion|十亿（1,000,000,000）
+Square meters|平方米
+Mu|亩
+Kilometers|公里
+Meters|米
+Capacity|容量
+Percentage|百分比
+Six hundred mu|六百亩
+Four hundred thousand square meters|四十万平方米
+
+#常用形容词|Describing things
+Local|本地的
+New|新的
+Old|旧的，古老的
+Large|大的，规模大的
+Big|大的
+Small|小的
+Beautiful|美丽的
+Busy|忙碌的
+Important|重要的
+Key|关键的
+Great|很棒的，伟大的
+Wonderful|极好的
+
+#商务形容词|Describing business
+Successful|成功的
+Profitable|盈利的
+Traditional|传统的
+Modern|现代的
+Unique|独特的
+Special|特别的
+Sustainable|可持续的
+Green|绿色的，环保的
+Professional|专业的
+Excellent|优秀的
+Global|全球的
+International|国际的
+
+#日常动词|Everyday verbs
+Be|是，存在
+Have|有
+Do|做
+Go|去
+Come|来
+Make|制作
+Build|建造
+Want|想要
+Need|需要
+Like|喜欢
+Enjoy|享受，喜爱
+Know|知道
+Think|思考，认为
+See|看见
+Look|看
+
+#交流与接待|Communication & hosting
+Say|说出
+Talk|交谈
+Speak|讲话
+Work|工作
+Visit|参观，拜访
+Travel|旅行
+Welcome|欢迎
+Host|接待
+Offer|主动提供
+Provide|提供
+Help|帮助
+Meet|见面
+
+#发展与合作|Growth & partnerships
+Grow|种植，增长
+Expand|扩大
+Develop|发展
+Establish|建立
+Promote|推广，促进
+Cooperate|合作

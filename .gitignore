@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.onnx
+*.bin
+*.wav
+node_modules/
+.DS_Store
