@@ -1,5 +1,6 @@
 """Compile handouts to a single, file:// friendly data file. Record only missing clips."""
 from pathlib import Path
+from datetime import date
 import argparse
 import hashlib
 import json
@@ -35,7 +36,10 @@ def read_handout(path):
         groups[-1]['lines'].append(line)
     if not groups or any(not g['lines'] for g in groups):
         raise ValueError(f"{path} missing section or lines")
-    return dict(id=path.stem, tag=tag, title=title, en=en, speech=more[0] if more else "", groups=groups)
+    book = dict(id=path.stem, tag=tag, title=title, en=en, speech=more[0] if more else "", groups=groups)
+    if len(more)>1 and more[1]:
+        book['classDate'] = date.fromisoformat(more[1]).isoformat()
+    return book
 
 def get_data():
     return {s:[read_handout(p) for p in sorted((ROOT / s).glob("*.txt"))] for s in ("lessons","speeches")}
@@ -58,10 +62,11 @@ def phonemes(tokenizer, text):
     ph = tokenizer.phonemize(text if text[-1] in '!?.,' else text+'.', 'en-us')
     substitutions = {
         'kʃəŋʃˈæn':'ʃjˈʊŋ ʃˌɑːn', 'tʃˈæŋʒaɪ':'tʃˈɑːŋ dʒˌɜː', 'ʃˈæŋksi':'ʃˌɑːnʃˈiː',
-        'jˈuːɹɛnsi':'jˌuː ɹˈɛn sˌɪ','ɡjˈuːoʊ':'ɡwˈɔː','ʒjˌuːoʊtˈɛŋ':'dʒwˌɔː tˈəŋ',
+        'jˈuːɹɛnsi':'jˌuː ɹˈɛn sˌɪ','ɡjˈuːoʊ':'ɡwˈoʊ','ʒjˌuːoʊtˈɛŋ':'dʒwˌɔː tˈəŋ',
         'ʃˈɛnɑːŋ':'ʃˈɛn nˌʊŋ','ʃˈæŋdæŋ':'ʃˈɑːŋ dˌɑːŋ', 'ɚɹ':'əɹ', 'ɹɹ':'ɹ',
         'ɪnðə':'ɪn ðə','ʌvðə':'əv ðə',' ʌv ':' əv ','ˈɔːɾʌm':'ˈɔːɾəm','wˈɪnw':'wˈɪn w',
         'diːtˈeɪld':'dˈiːteɪld','ˈiːkoʊp':'ˈiːkoʊ p','ɪnˌɔːɾʌm':'ɪn ˈɔːɾəm',
+        'ɛkskjˈuːs mˌiː':'ɪkskjˈuːz mˌiː', 'wˌɛɹ ɪz ˌaʊɚ':'wˈɛɹ ˌɪz aʊɚ',
     }
     for a,b in substitutions.items():
         ph = ph.replace(a,b)

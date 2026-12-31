@@ -290,11 +290,74 @@ const pictures = {
   "For example, international schools can organize study tours here.": 47,
   "In the near term, our priority is completing the core restoration.": 38,
   "We can share the detailed proposal after your visit.": 62,
-  "Our goal is a win-win partnership for both sides.": 78
+  "Our goal is a win-win partnership for both sides.": 78,
+  "Go straight": "straight",
+  "Turn left": "turnLeft",
+  "Turn right": "turnRight",
+  "Next to": 92,
+  "Beside": 92,
+  "Across from": 93,
+  "Opposite": 93,
+  "Behind": "behind",
+  "In front of": "front",
+  "On the corner": 94,
+  "At the intersection": 95,
+  "On the left": "left",
+  "On the right": "right",
+  "Restroom": 80,
+  "Toilet": 80,
+  "Elevator": 81,
+  "Stairs": 82,
+  "Exit": 84,
+  "Entrance": 85,
+  "Parking lot": 86,
+  "Main hall": 87,
+  "Gate": 85,
+  "Excuse me, where is the restroom?": 80,
+  "Where is the elevator?": 81,
+  "Where is the exit?": 84,
+  "Could you point me toward the hotel?": 83,
+  "Is it within walking distance?": 89,
+  "How many minutes on foot?": 89,
+  "How many minutes by car?": 90,
+  "Which floor is the meeting room on?": 91,
+  "Could you show me on the map?": 88,
+  "Go straight for about two minutes.": "straight",
+  "Turn left at the main gate.": "turnLeft",
+  "Take the second right.": "secondRight",
+  "The restroom is on your right.": 80,
+  "It is right next to the meeting room.": 91,
+  "Go past the courtyard, then look left.": 34,
+  "The parking lot is behind the hall.": 86,
+  "You can't miss it!": 88,
+  "Please follow me. I will lead the way.": 8,
+  "Excuse me, could you point me toward the restroom?": 80,
+  "Go past the courtyard and take the second right.": "secondRight"
 };
+
+// Trace a route from the orange dot, or locate the pin relative to the house.
+function directionPicture(value){
+  const board=body=>`<span class="picture direction" aria-hidden="true"><svg viewBox="0 0 120 120">${body}</svg></span>`;
+  const positions={left:[19,46],right:[101,46],front:[60,88],behind:[60,20]};
+  if(positions[value]){
+    const [x,y]=positions[value];
+    const pin=`<g transform="translate(${x} ${y})"><path fill="#c45b2c" d="M0 22Q-13 7-13 0a13 13 0 1 1 26 0Q13 7 0 22"/><circle r="5" fill="white"/></g>`;
+    const house='<path fill="#f6d8a4" d="M36 54h48v33H36z"/><path fill="#155b4d" d="M29 55l31-24 31 24zM53 66h14v21H53z"/><path stroke="#974921" stroke-width="7" d="M44 65v9m32-9v9"/>';
+    return board(value==='behind'?pin+house:house+pin);
+  }
+  const straight=value==='straight',second=value==='secondRight';
+  const x=second?33:60;
+  const road=`M${x} 120V0${straight?'':'M'+x+' 33H120'}${second?'M33 79H120':''}`;
+  const arrow=straight?'M60 97V21M44 37l16-16 16 16':`M${x} 99V47q0-14 14-14H100M85 18l15 15-15 15`;
+  return board(`<g transform="${value==='turnLeft'?'translate(120 0) scale(-1 1)':''}">
+    <path d="${road}" stroke="#d4e4da" stroke-width="31"/>
+    <path d="${arrow}" fill="none" stroke="#155b4d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${x}" cy="99" r="8" fill="#c45b2c" stroke="white" stroke-width="3"/></g>`);
+}
 
 function cardPicture(card) {
   const value=pictures[card.en];
+  if(['straight','turnLeft','turnRight','secondRight','left','right','behind','front'].includes(value))return directionPicture(value);
   if(value==='large'||value==='small'){
     return `<span class="picture sizeCue ${value}" aria-hidden="true"><i></i><i></i></span>`;
   }

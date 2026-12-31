@@ -23,6 +23,8 @@
 .calendar b{display:block;font-size:55px;line-height:1.6}
 .board small{font:500 16px/1.4 sans-serif;color:var(--muted)}
 .board svg{width:45px;height:45px}
+.picture.direction{background:#f1f7ed;border-radius:25px;overflow:hidden}
+.direction svg{width:100%;height:100%}
 .sizeCue{flex-direction:row;gap:13px}
 .sizeCue i{width:20%;aspect-ratio:1;border-radius:50%;background:#dde7dc}
 .sizeCue i:first-child{width:48%}

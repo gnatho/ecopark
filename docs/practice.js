@@ -55,7 +55,9 @@ acts.quizScope=id=>{quizScope=id;testStart()};
 const overlaps=[
  ['Big','Large'],['Great','Excellent','Wonderful'],['I am glad to meet you all.','I am pleased to meet you all.','Nice to meet you.',"It's very nice to meet you.",'It is an honor to meet you.'],
  ['Say','Talk','Speak'],['Offer','Provide'],['Enjoy','Like'],['Look','See'],['Key','Important'],['Phase','Stage'],['In short','To summarize'],
- ['Warm','It is a bit warm today.'],['Global','International'],['We are now building Xiongshan Academy in Changzhi, Shanxi.','We are now building Xiongshan Academy in Changzhi.']
+ ['Warm','It is a bit warm today.'],['Global','International'],['We are now building Xiongshan Academy in Changzhi, Shanxi.','We are now building Xiongshan Academy in Changzhi.'],
+ ['Excuse me, where is the restroom?','Excuse me, could you point me toward the restroom?'],
+ ['Please follow me.','Please follow me. I will lead the way.','Please come this way.']
 ];
 function alternatives(question,pool){
   const used=[question];

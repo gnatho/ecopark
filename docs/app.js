@@ -184,7 +184,8 @@ $('#historyLink').innerHTML=icon('chart')+'<span>学习记录</span>';
 
 const dailyEn=['Let me show you around.','Please have a seat.','How are you today?','Welcome to Changzhi!',"Let's stay in touch.",'Please come this way.','I hope you enjoy your visit.','Nice to meet you.','Thank you for coming.','Safe travels','I hope to see you again soon.','Please take your time.','We look forward to working together.','I am from Changzhi, Shanxi.'];
 const daily=dailyEn.map(e=>byName.get(e)).filter(Boolean);
-let dayIndex = Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)%daily.length;
+const localTime = () => Date.now()-new Date().getTimezoneOffset()*60000;
+let dayIndex = Math.floor(localTime()/86400000)%daily.length;
 function heroContent(){
   const line=daily[dayIndex];
   return `<div class="daily"><div class="kicker">${icon('sun')}每日一句<span lang="en">Daily English</span></div>
@@ -202,7 +203,10 @@ const features=[
   ['tests','英语测试','Tests','lilac','100% 100%']
 ];
 function home(){
+  const today=new Date(localTime()).toISOString().slice(0,10);
+  const lesson=lessons.find(book=>book.classDate===today);
   main.innerHTML=`<section class="hero" aria-label="每日一句">${heroContent()}</section>
+   ${lesson?`<a class="todayLesson" href="#lesson/${lesson.id}"><b>今日课程</b><span>${esc(lesson.title)}</span>${icon('chevron')}</a>`:''}
    <nav class="tiles" aria-label="学习内容">${features.map(([href,zh,en,theme,pos])=>`<a class="tile ${theme}" href="#${href}"><div><h2>${zh}</h2><small lang="en">${en}</small><span class="tileArrow">${icon('next')}</span></div><div class="art" style="--pos:${pos}" aria-hidden="true"></div></a>`).join('')}</nav>`;
 }
 function bookRow(book,n,isSpeech=false){

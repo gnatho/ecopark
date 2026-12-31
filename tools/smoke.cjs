@@ -9,7 +9,7 @@ const url=process.argv[2]||pathToFileURL(path.join(site,'index.html')).href;
 (async()=>{
   const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM}:{channel:'chrome'})});
   try {
-    const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,timezoneId:'Asia/Singapore'});
     const errors=[];
     page.on('pageerror',e=>errors.push(String(e)));
     page.on('requestfailed',r=>{if(!r.failure().errorText.includes('ABORTED'))errors.push(r.url()+' '+r.failure().errorText)});
@@ -84,6 +84,24 @@ const url=process.argv[2]||pathToFileURL(path.join(site,'index.html')).href;
     await page.reload();
     assert.equal(await page.evaluate(()=>state.rounds[0].score),9);
     console.log('Audio, repeat, sequence, speed persistence, speech, quiz, review and history passed');
+    // Exercise the local calendar boundary even when the test runs after class.
+    const dated=await page.evaluate(()=>lessons.find(b=>b.classDate));
+    if(dated){
+      const midnight=Date.parse(dated.classDate+'T00:00:00+08:00');
+      await page.clock.setFixedTime(midnight);
+      await go('home');
+      assert.equal(await page.locator('.todayLesson').getAttribute('href'),'#lesson/'+dated.id);
+      await click('.todayLesson');
+      await page.waitForSelector('.line');
+      assert.equal(await page.evaluate(()=>bookOpen.id),dated.id);
+      await page.clock.setFixedTime(midnight+86400000);
+      await go('home');
+      assert.equal(await page.locator('.todayLesson[href="#lesson/'+dated.id+'"]').count(),0);
+      await go('lessons');
+      assert.equal(await page.locator('a[href="#lesson/'+dated.id+'"]').count(),1);
+      await page.clock.setFixedTime(midnight);
+      console.log('Class day shortcut and permanent lesson link passed');
+    }
     for(const width of [320,360,390,430,768,1280]){
       await page.setViewportSize({width,height:800});
       const issues=await page.evaluate(()=>{
